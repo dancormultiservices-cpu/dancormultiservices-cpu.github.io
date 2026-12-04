@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Cotización · D’Ancor Studio</title>
-<link rel="icon" href="../img/logo-simbolo.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
 <style>
 :root{--bg:#f3f3f3;--card:#fff;--ink:#111;--mute:#6b6b6b;--acc:#e11d2e;--line:#e3e3e3;color-scheme:light}
 *{box-sizing:border-box}
@@ -91,6 +94,7 @@ td{padding:9px 10px;border-bottom:1px solid #eee;vertical-align:top}
 
 <div class="top" id="top">
  <b>Cotizador · D’Ancor Studio</b>
+ <button class="btn s" id="bInst" hidden>Instalar en mi PC</button>
  <button class="btn o s" id="bNew">Nueva</button>
  <button class="btn o s" id="bHist">Historial</button>
  <button class="btn o s" id="bSet">Precios</button>
@@ -181,6 +185,10 @@ td{padding:9px 10px;border-bottom:1px solid #eee;vertical-align:top}
 <div class="toast" id="toast"></div>
 
 <script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+var _ip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();_ip=e;var b=document.getElementById("bInst");if(b&&!location.hash)b.hidden=false});
+window.addEventListener("appinstalled",function(){var b=document.getElementById("bInst");if(b)b.hidden=true});
+document.addEventListener("click",function(e){if(e.target.id==="bInst"&&_ip){_ip.prompt();_ip.userChoice.then(function(){_ip=null;e.target.hidden=true})}});
 (function(){
 var MY_WA="18299637494", SITE="https://dancormultiservices-cpu.github.io";
 var INC={
