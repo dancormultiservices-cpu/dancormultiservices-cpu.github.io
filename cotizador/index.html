@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cotización · D’Ancor Studio</title>
+<link rel="icon" href="../img/logo-simbolo.png">
+<style>
+:root{--bg:#f3f3f3;--card:#fff;--ink:#111;--mute:#6b6b6b;--acc:#e11d2e;--line:#e3e3e3;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-weight:800;letter-spacing:.3px;margin-right:auto}.top b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.g{background:#25d366}
+.btn.s{padding:7px 13px;font-size:14px}
+.wrap{max-width:1250px;margin:0 auto;padding:16px;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:1000px){.wrap{grid-template-columns:420px 1fr;align-items:start}.form{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}}
+.form{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.form h3{margin:18px 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--acc)}
+.form h3:first-child{margin-top:0}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+label input,label select,label textarea{display:block;width:100%;margin-top:3px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:15px}
+textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}.chk input{width:auto;margin:0}
+.it{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:80px 80px 1fr 34px;gap:6px;align-items:center}
+.it input{width:100%;padding:7px;border:1px solid var(--line);border-radius:7px;font-size:14px;min-width:0}
+.it .d{grid-column:1/-1}
+.x{border:0;background:#f1f1f1;border-radius:7px;height:32px;cursor:pointer;color:var(--mute)}
+.adds{display:flex;gap:6px;flex-wrap:wrap}.adds select{flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.hint{font-size:12px;color:var(--mute);margin:-4px 0 8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.actions .btn{width:100%}
+/* documento */
+.doc{background:#fff;color:#111;max-width:820px;width:100%;margin:0 auto;padding:40px 44px;border-radius:6px;box-shadow:0 10px 40px -12px rgba(0,0,0,.18)}
+@media(max-width:600px){.doc{padding:24px 16px}table{font-size:12.5px}th,td{padding:7px 5px}.dh .t h1{font-size:20px;letter-spacing:2px}.brand img{height:44px}.brand div{font-size:15px}}
+.dh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:60px}.brand div{font-weight:800;font-size:20px;letter-spacing:2px;line-height:1.1}.brand small{display:block;font-weight:400;font-size:11px;letter-spacing:1.5px;color:#666}
+.dh .t{text-align:right}.dh .t h1{margin:0;font-size:26px;letter-spacing:4px;font-weight:800}
+.dh .t div{font-size:13px;color:#555}.dh .t .n{color:var(--acc);font-weight:700;font-size:15px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+@media(max-width:600px){.blocks{grid-template-columns:1fr}}
+.blk h4{margin:0 0 6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc)}
+.blk p{margin:0;font-size:14px}.blk p span{color:#666}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#111;color:#fff;text-align:left;font-weight:600;padding:8px 10px;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+td{padding:9px 10px;border-bottom:1px solid #eee;vertical-align:top}
+.r{text-align:right;white-space:nowrap}
+.tot{margin:12px 0 0 auto;width:min(340px,100%);font-size:14px}
+.tot div{display:flex;justify-content:space-between;padding:5px 10px}
+.tot .big{background:#111;color:#fff;font-weight:800;font-size:17px;padding:10px;border-radius:4px;margin-top:4px}
+.tot .big span:last-child{color:#fff}
+.usd{text-align:right;font-size:12px;color:#666;margin-top:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:600px){.cols{grid-template-columns:1fr}}
+.cols ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.pay{margin-top:18px}.pay table td,.pay table th{padding:6px 10px}
+.notes{margin-top:16px;font-size:13px;color:#444;white-space:pre-line}
+.sig{margin-top:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid #ddd;padding-top:16px;font-size:13px}
+.sig .line{border-top:1px solid #111;width:220px;padding-top:4px;text-align:center;margin-top:40px}
+.foot{text-align:center;font-size:11px;color:#888;margin-top:20px}
+/* vista cliente */
+.cv{max-width:820px;margin:0 auto;padding:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* ajustes */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
+.ov.on{display:flex}
+.pane{background:#fff;border-radius:14px;padding:18px;max-width:560px;width:100%}
+.pane h2{margin:0 0 12px;font-size:20px}
+.list a{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid #eee;color:inherit;text-decoration:none;cursor:pointer;font-size:14px}
+.list a span{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+@media print{
+ @page{size:letter;margin:12mm}
+ body{background:#fff}
+ .top,.form,.cv,.ov,.toast{display:none!important}
+ .wrap{display:block;padding:0}
+ .doc{box-shadow:none;max-width:none;padding:0;border-radius:0}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tot .big{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr,.cols,.pay,.sig{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+ <b>Cotizador · D’Ancor Studio</b>
+ <button class="btn o s" id="bNew">Nueva</button>
+ <button class="btn o s" id="bHist">Historial</button>
+ <button class="btn o s" id="bSet">Precios</button>
+</div>
+
+<div class="cv" id="cv" hidden>
+ <a class="btn g" id="cAcc" target="_blank" rel="noopener">Aceptar por WhatsApp</a>
+ <button class="btn o" onclick="print()">Descargar PDF</button>
+</div>
+
+<div class="wrap" id="wrap">
+ <form class="form" id="f" onsubmit="return false">
+  <h3>Cliente</h3>
+  <label>Nombre del cliente<input id="cNm" placeholder="Ej. Juan Pérez"></label>
+  <div class="row2">
+   <label>WhatsApp / Teléfono<input id="cTel" inputmode="tel" placeholder="809-000-0000"></label>
+   <label>Correo (opcional)<input id="cMail" type="email"></label>
+  </div>
+  <label>Ubicación del proyecto<input id="cUb" placeholder="Ej. Villa Hermosa, La Romana"></label>
+
+  <h3>Proyecto</h3>
+  <div class="row2">
+   <label>Tipo / modelo<select id="pTipo">
+    <option>Casa Compacta</option><option selected>Casa Familiar</option><option>Villa Moderna</option><option>Casa de Playa</option><option>Dúplex</option><option>Casa con Local</option><option>Plaza comercial</option><option>Oficina / Interiorismo</option><option>Remodelación</option><option>Otro</option>
+   </select></label>
+   <label>Plan<select id="pPlan"><option>Esencial</option><option selected>Completo</option><option>Integral</option></select></label>
+  </div>
+  <div class="row2">
+   <label>Área de construcción (m²)<input id="pArea" type="number" inputmode="decimal" min="0" value="140"></label>
+   <label>Niveles<input id="pNiv" type="number" min="1" value="1"></label>
+  </div>
+  <div class="row2">
+   <label>Tiempo de entrega<input id="pTe" value="3 a 4 semanas"></label>
+   <label>Válida por (días)<input id="pVal" type="number" min="1" value="30"></label>
+  </div>
+
+  <h3>Partidas</h3>
+  <p class="hint">La primera línea se calcula sola con el plan y el área. Puedes cambiar cualquier valor.</p>
+  <div id="items"></div>
+  <div class="adds">
+   <select id="cat"><option value="">+ Agregar del catálogo…</option></select>
+   <button class="btn o s" type="button" id="bAdd">Línea libre</button>
+  </div>
+
+  <h3>Totales</h3>
+  <div class="row2">
+   <label>Descuento (%)<input id="tDs" type="number" min="0" max="100" value="0"></label>
+   <label class="chk" style="margin-top:22px"><input id="tTx" type="checkbox"> Incluir ITBIS 18%</label>
+  </div>
+  <label>Forma de pago (porcentajes)<input id="tPg" value="50 Inicio del diseño, 30 Entrega del anteproyecto, 20 Entrega de planos finales"></label>
+  <p class="hint">Formato: porcentaje y concepto, separados por comas.</p>
+  <label>Notas para el cliente<textarea id="tNo" rows="3"></textarea></label>
+
+  <div class="actions">
+   <button class="btn g" type="button" id="bWa">Enviar por WhatsApp</button>
+   <button class="btn" type="button" id="bPdf">PDF / Imprimir</button>
+   <button class="btn o" type="button" id="bCopy">Copiar enlace</button>
+   <button class="btn o" type="button" id="bView">Ver como cliente</button>
+  </div>
+ </form>
+
+ <div><div class="doc" id="doc"></div></div>
+</div>
+
+<div class="ov" id="ovSet"><div class="pane">
+ <h2>Mis precios</h2>
+ <p class="hint" style="margin:0 0 12px">Se guardan en este teléfono o computadora. Las cotizaciones que ya enviaste no cambian.</p>
+ <div class="row2">
+  <label>Esencial (RD$/m²)<input id="sE" type="number"></label>
+  <label>Completo (RD$/m²)<input id="sC" type="number"></label>
+ </div>
+ <div class="row2">
+  <label>Integral (RD$/m²)<input id="sI" type="number"></label>
+  <label>Tasa US$ (0 = no mostrar)<input id="sT" type="number" step="0.01"></label>
+ </div>
+ <label>Catálogo de extras (una por línea: descripción | unidad | precio)<textarea id="sCat" rows="8"></textarea></label>
+ <label>No incluye (una por línea)<textarea id="sExc" rows="4"></textarea></label>
+ <label>Notas por defecto<textarea id="sNo" rows="3"></textarea></label>
+ <div class="actions"><button class="btn o" type="button" data-close>Cancelar</button><button class="btn" type="button" id="bSave">Guardar</button></div>
+</div></div>
+
+<div class="ov" id="ovHist"><div class="pane">
+ <h2>Cotizaciones recientes</h2>
+ <div class="list" id="hist"></div>
+ <div class="actions" style="grid-template-columns:1fr"><button class="btn o" type="button" data-close>Cerrar</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var MY_WA="18299637494", SITE="https://dancormultiservices-cpu.github.io";
+var INC={
+ Esencial:["Visita y levantamiento del solar","Programa de necesidades","Anteproyecto: plantas y fachada","Render 3D de fachada","2 rondas de revisiones"],
+ Completo:["Todo lo del Plan Esencial","Planos arquitectónicos y constructivos","Planos estructurales, eléctricos y sanitarios","Presupuesto detallado de construcción","Acompañamiento en el trámite de permisos","Planos firmados por arquitecto colegiado (CODIA)"],
+ Integral:["Todo lo del Plan Completo","Cronograma de obra","Supervisión técnica periódica","Control de costos y calidad","Informes de avance al cliente"]
+};
+var DEF={prices:{Esencial:350,Completo:850,Integral:1250},tasa:0,
+ cat:["Render 3D adicional | unidad | 5000","Recorrido virtual en video | global | 15000","Diseño de interiores por espacio | espacio | 12000","Levantamiento topográfico | global | 12000","Visita de supervisión adicional | visita | 4500","Planos para remodelación | global | 25000"],
+ exc:["Tasas e impuestos de permisos (Ayuntamiento, MIVED, Obras Públicas)","Estudio de suelos y topografía (salvo que se indique)","Costos de construcción y materiales","Cambios mayores después de aprobado el anteproyecto"],
+ notes:"Precios en pesos dominicanos. Los planos se entregan en PDF y formato impreso."};
+
+function ls(k,v){try{if(v===undefined){var s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var S=Object.assign({},DEF,ls("dq_set")||{});S.prices=Object.assign({},DEF.prices,S.prices||{});
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(v){var n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)?n:0}
+function rd(n){return "RD$ "+n.toLocaleString("es-DO",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function us(n){return "US$ "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fdate(d){return new Date(d).toLocaleDateString("es-DO",{day:"numeric",month:"long",year:"numeric"})}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function enc(o){var b=new TextEncoder().encode(JSON.stringify(o)),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(a))}
+function phone(t){var d=String(t||"").replace(/\D/g,"");if(d.length===10)d="1"+d;return d}
+function parsePay(s){return String(s).split(",").map(function(x){x=x.trim();var m=x.match(/^(\d+(?:\.\d+)?)\s*%?\s*(.*)$/);return m?[num(m[1]),m[2]||"Pago"]:null}).filter(Boolean)}
+
+/* ---------- cálculo y documento ---------- */
+function calc(q){
+ var sub=0;q.it.forEach(function(r){sub+=num(r.q)*num(r.p)});
+ var ds=sub*num(q.ds)/100,base=sub-ds,tx=q.tx?base*0.18:0;
+ return{sub:sub,ds:ds,base:base,tx:tx,tot:base+tx};
+}
+function render(q,el){
+ var c=calc(q),vence=new Date(new Date(q.f).getTime()+num(q.v)*864e5);
+ var rows=q.it.map(function(r){return"<tr><td>"+esc(r.d)+"</td><td class='r'>"+esc(num(r.q).toLocaleString("es-DO"))+" "+esc(r.u)+"</td><td class='r'>"+rd(num(r.p))+"</td><td class='r'>"+rd(num(r.q)*num(r.p))+"</td></tr>"}).join("");
+ var pay=(q.pg||[]).map(function(p){return"<tr><td>"+esc(p[1])+"</td><td class='r'>"+p[0]+"%</td><td class='r'>"+rd(c.tot*p[0]/100)+"</td></tr>"}).join("");
+ el.innerHTML=
+ "<div class='dh'><div class='brand'><img src='../img/logo-simbolo.png' alt=''><div>D’ANCOR STUDIO<small>DISEÑO · PLANOS · RENDERS</small></div></div><div class='t'><h1>COTIZACIÓN</h1><div class='n'>No. "+esc(q.n)+"</div><div>Fecha: "+fdate(q.f)+"</div><div>Válida hasta: "+fdate(vence)+"</div></div></div>"+
+ "<div class='blocks'><div class='blk'><h4>Cliente</h4><p><b>"+esc(q.c.nm||"—")+"</b></p>"+(q.c.tel?"<p><span>Tel.:</span> "+esc(q.c.tel)+"</p>":"")+(q.c.ml?"<p><span>Correo:</span> "+esc(q.c.ml)+"</p>":"")+"<p><span>Ubicación:</span> "+esc(q.c.ub||"Por definir")+"</p></div>"+
+ "<div class='blk'><h4>Proyecto</h4><p><b>"+esc(q.p.t)+" · Plan "+esc(q.p.pl)+"</b></p><p><span>Área de construcción:</span> "+num(q.p.a).toLocaleString("es-DO")+" m²</p><p><span>Niveles:</span> "+esc(q.p.nv)+"</p><p><span>Tiempo de entrega:</span> "+esc(q.p.te)+"</p></div></div>"+
+ "<table><thead><tr><th>Descripción</th><th class='r'>Cantidad</th><th class='r'>Precio unit.</th><th class='r'>Importe</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+ "<div class='tot'><div><span>Subtotal</span><span>"+rd(c.sub)+"</span></div>"+(c.ds?"<div><span>Descuento ("+num(q.ds)+"%)</span><span>− "+rd(c.ds)+"</span></div>":"")+(q.tx?"<div><span>ITBIS 18%</span><span>"+rd(c.tx)+"</span></div>":"")+"<div class='big'><span>TOTAL</span><span>"+rd(c.tot)+"</span></div></div>"+
+ (num(q.ts)>0?"<div class='usd'>Equivalente aprox.: "+us(c.tot/num(q.ts))+" (tasa RD$ "+num(q.ts).toFixed(2)+")</div>":"")+
+ "<div class='cols'><div class='blk'><h4>Incluye</h4><ul>"+(INC[q.p.pl]||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul></div><div class='blk'><h4>No incluye</h4><ul>"+(q.ex||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul></div></div>"+
+ (pay?"<div class='pay blk'><h4>Forma de pago</h4><table><tbody>"+pay+"</tbody></table></div>":"")+
+ (q.no?"<div class='notes'>"+esc(q.no)+"</div>":"")+
+ "<div class='sig'><div><b>Arq. Kelvin Lantigua, MAC</b><br>CODIA 46538 · D’Ancor Studio<br>WhatsApp 829-963-7494<br>dancormultiservices-cpu.github.io</div><div class='line'>Aceptado por el cliente</div></div>"+
+ "<div class='foot'>D’Ancor Studio · Diseño de casas y planos · República Dominicana</div>";
+}
+
+/* ---------- vista del cliente ---------- */
+var h=location.hash.match(/^#q=(.+)$/);
+if(h){
+ var q;try{q=dec(h[1])}catch(e){}
+ $("top").hidden=true;$("f").hidden=true;
+ if(!q){$("doc").innerHTML="<p>No se pudo abrir esta cotización. Pide el enlace de nuevo por WhatsApp.</p>";return}
+ document.title="Cotización "+q.n+" · D’Ancor Studio";
+ $("cv").hidden=false;render(q,$("doc"));
+ $("cAcc").href="https://wa.me/"+MY_WA+"?text="+encodeURIComponent("Hola Arq. Kelvin, soy "+(q.c.nm||"")+". Acepto la cotización No. "+q.n+" por "+rd(calc(q).tot)+". ¿Cuáles son los próximos pasos?");
+ return;
+}
+
+/* ---------- editor ---------- */
+var rows=[];
+function newNum(){var y=new Date().getFullYear(),n=(ls("dq_cnt_"+y)||0)+1;return "DA-"+y+"-"+String(n).padStart(3,"0")}
+function commitNum(q){var m=/^DA-(\d{4})-(\d+)$/.exec(q.n);if(m){var k="dq_cnt_"+m[1];if(+m[2]>(ls(k)||0))ls(k,+m[2])}}
+var cur={n:newNum(),f:new Date().toISOString()};
+function mainRow(){var pl=$("pPlan").value;return{d:"Diseño arquitectónico – Plan "+pl+" ("+$("pTipo").value+")",q:num($("pArea").value),u:"m²",p:S.prices[pl]||0,auto:1}}
+function drawItems(){
+ $("items").innerHTML=rows.map(function(r,i){return"<div class='it' data-i='"+i+"'><input class='d' data-k='d' value='"+esc(r.d)+"' placeholder='Descripción'><input data-k='q' type='number' step='any' value='"+esc(r.q)+"' title='Cantidad'><input data-k='u' value='"+esc(r.u)+"' title='Unidad'><input data-k='p' type='number' step='any' value='"+esc(r.p)+"' title='Precio unitario'>"+(i?"<button class='x' type='button' data-del='"+i+"' title='Quitar'>✕</button>":"<span></span>")+"</div>"}).join("");
+}
+function drawCat(){$("cat").innerHTML="<option value=''>+ Agregar del catálogo…</option>"+S.cat.map(function(l,i){var p=l.split("|");return"<option value='"+i+"'>"+esc(p[0].trim())+" — "+rd(num(p[2]))+"</option>"}).join("")}
+function build(){
+ return{n:cur.n,f:cur.f,v:num($("pVal").value)||30,
+  c:{nm:$("cNm").value.trim(),tel:$("cTel").value.trim(),ml:$("cMail").value.trim(),ub:$("cUb").value.trim()},
+  p:{t:$("pTipo").value,pl:$("pPlan").value,a:num($("pArea").value),nv:$("pNiv").value||1,te:$("pTe").value},
+  it:rows.map(function(r){return{d:r.d,q:num(r.q),u:r.u,p:num(r.p)}}),
+  ds:num($("tDs").value),tx:$("tTx").checked,pg:parsePay($("tPg").value),no:$("tNo").value,ex:S.exc,ts:num(S.tasa)};
+}
+function upd(){var q=build();render(q,$("doc"));save(q)}
+function link(q){return location.origin+location.pathname+"#q="+enc(q)}
+function save(q){if(!q.c.nm&&!q.c.tel)return;commitNum(q);var hs=ls("dq_hist")||[];hs=hs.filter(function(x){return x.n!==q.n});hs.unshift(q);ls("dq_hist",hs.slice(0,40))}
+function load(q){
+ cur={n:q.n,f:q.f};$("cNm").value=q.c.nm||"";$("cTel").value=q.c.tel||"";$("cMail").value=q.c.ml||"";$("cUb").value=q.c.ub||"";
+ $("pTipo").value=q.p.t;$("pPlan").value=q.p.pl;$("pArea").value=q.p.a;$("pNiv").value=q.p.nv;$("pTe").value=q.p.te;$("pVal").value=q.v;
+ rows=q.it.map(function(r,i){return Object.assign({},r,i?{}:{auto:0})});$("tDs").value=q.ds;$("tTx").checked=!!q.tx;
+ $("tPg").value=(q.pg||[]).map(function(p){return p[0]+" "+p[1]}).join(", ");$("tNo").value=q.no||"";drawItems();upd();
+}
+function reset(){
+ cur={n:newNum(),f:new Date().toISOString()};["cNm","cTel","cMail","cUb"].forEach(function(i){$(i).value=""});
+ $("tDs").value=0;$("tTx").checked=false;$("tNo").value=S.notes;rows=[mainRow()];drawItems();render(build(),$("doc"));
+}
+
+$("f").addEventListener("input",function(e){
+ var t=e.target,box=t.closest(".it");
+ if(box){var i=+box.dataset.i;rows[i][t.dataset.k]=t.value;if(i===0)rows[0].auto=0}
+ else if(/^(pPlan|pArea|pTipo)$/.test(t.id)&&rows[0]){
+  if(rows[0].auto){rows[0]=mainRow();drawItems()}
+  else{rows[0].q=num($("pArea").value);if(t.id==="pPlan")rows[0].p=S.prices[t.value]||rows[0].p;rows[0].d="Diseño arquitectónico – Plan "+$("pPlan").value+" ("+$("pTipo").value+")";drawItems()}
+ }
+ upd();
+});
+$("f").addEventListener("change",function(e){if(e.target.id==="pPlan"||e.target.id==="pTipo"){}});
+$("items").addEventListener("click",function(e){var d=e.target.dataset.del;if(d){rows.splice(+d,1);drawItems();upd()}});
+$("cat").onchange=function(){var i=this.value;if(i==="")return;var p=S.cat[i].split("|");rows.push({d:p[0].trim(),q:1,u:(p[1]||"global").trim(),p:num(p[2])});this.value="";drawItems();upd()};
+$("bAdd").onclick=function(){rows.push({d:"",q:1,u:"global",p:0});drawItems();var ins=$("items").querySelectorAll(".it .d");ins[ins.length-1].focus()};
+$("bPdf").onclick=function(){upd();print()};
+$("bView").onclick=function(){window.open(link(build()),"_blank")};
+$("bCopy").onclick=function(){var l=link(build());(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){toast("Enlace copiado")},function(){prompt("Copia este enlace:",l)})};
+$("bWa").onclick=function(){
+ var q=build(),t=calc(q).tot;
+ var msg="Hola"+(q.c.nm?" "+q.c.nm.split(" ")[0]:"")+", le saluda el Arq. Kelvin Lantigua de D’Ancor Studio. Le comparto la cotización No. "+q.n+" para su proyecto ("+q.p.t+", Plan "+q.p.pl+", "+q.p.a+" m²).\n\nTotal: "+rd(t)+"\n\nPuede verla y descargarla aquí:\n"+link(q)+"\n\nQuedo a su disposición para cualquier pregunta.";
+ var tel=phone(q.c.tel);window.open("https://wa.me/"+(tel||"")+"?text="+encodeURIComponent(msg),"_blank");
+};
+$("bNew").onclick=function(){if(confirm("¿Empezar una cotización nueva? La actual queda en el historial."))reset()};
+function open(id){$(id).classList.add("on")}function close(){document.querySelectorAll(".ov").forEach(function(o){o.classList.remove("on")})}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=close});
+document.querySelectorAll(".ov").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)close()})});
+$("bSet").onclick=function(){$("sE").value=S.prices.Esencial;$("sC").value=S.prices.Completo;$("sI").value=S.prices.Integral;$("sT").value=S.tasa||0;$("sCat").value=S.cat.join("\n");$("sExc").value=S.exc.join("\n");$("sNo").value=S.notes;open("ovSet")};
+$("bSave").onclick=function(){
+ S.prices={Esencial:num($("sE").value),Completo:num($("sC").value),Integral:num($("sI").value)};S.tasa=num($("sT").value);
+ S.cat=$("sCat").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);S.exc=$("sExc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);S.notes=$("sNo").value;
+ ls("dq_set",S);drawCat();if(rows[0]&&rows[0].auto){rows[0]=mainRow();drawItems()}upd();close();toast("Precios guardados");
+};
+$("bHist").onclick=function(){
+ var hs=ls("dq_hist")||[];
+ $("hist").innerHTML=hs.length?hs.map(function(q,i){return"<a data-h='"+i+"'><b>"+esc(q.n)+" · "+esc(q.c.nm||"Sin nombre")+"</b><span>"+rd(calc(q).tot)+"</span></a>"}).join(""):"<p class='hint'>Todavía no hay cotizaciones guardadas.</p>";
+ $("hist").onclick=function(e){var a=e.target.closest("[data-h]");if(a){load(hs[+a.dataset.h]);close()}};open("ovHist");
+};
+
+$("tNo").value=S.notes;drawCat();rows=[mainRow()];drawItems();render(build(),$("doc"));
+})();
+</script>
+</body>
+</html>
